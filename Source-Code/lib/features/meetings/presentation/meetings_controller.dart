@@ -25,11 +25,16 @@ class MeetingsController extends ChangeNotifier {
   bool _isLoading = true;
   String _searchQuery = '';
   String _selectedCategory = 'All';
+  DateTime? _startDate;
+  DateTime? _endDate;
 
   List<Meeting> get meetings => List.unmodifiable(_meetings);
   bool get isLoading => _isLoading;
   String get searchQuery => _searchQuery;
   String get selectedCategory => _selectedCategory;
+  DateTime? get startDate => _startDate;
+  DateTime? get endDate => _endDate;
+  bool get hasDateFilter => _startDate != null && _endDate != null;
 
   int get totalMeetings => _meetings.length;
   int get finalizedCount =>
@@ -40,7 +45,7 @@ class MeetingsController extends ChangeNotifier {
 
   List<Meeting> get filteredMeetings {
     final query = _searchQuery.trim().toLowerCase();
-    return _meetings.where((meeting) {
+    final results = _meetings.where((meeting) {
       final matchesCategory =
           _selectedCategory == 'All' || meeting.category == _selectedCategory;
       final matchesQuery = query.isEmpty ||
@@ -48,8 +53,32 @@ class MeetingsController extends ChangeNotifier {
           meeting.summary.toLowerCase().contains(query) ||
           meeting.location.toLowerCase().contains(query) ||
           meeting.attendees.any((a) => a.toLowerCase().contains(query));
-      return matchesCategory && matchesQuery;
+      final matchesDate = _matchesDateRange(meeting.date);
+      return matchesCategory && matchesQuery && matchesDate;
     }).toList();
+    results.sort((a, b) => b.date.compareTo(a.date));
+    return results;
+  }
+
+  bool _matchesDateRange(String dateText) {
+    if (_startDate == null || _endDate == null) return true;
+    final parsed = DateTime.tryParse(dateText);
+    if (parsed == null) return true;
+    final start = DateTime(_startDate!.year, _startDate!.month, _startDate!.day);
+    final end = DateTime(_endDate!.year, _endDate!.month, _endDate!.day, 23, 59, 59);
+    return !parsed.isBefore(start) && !parsed.isAfter(end);
+  }
+
+  void setDateRange(DateTime? start, DateTime? end) {
+    _startDate = start;
+    _endDate = end;
+    notifyListeners();
+  }
+
+  void clearDateRange() {
+    _startDate = null;
+    _endDate = null;
+    notifyListeners();
   }
 
   List<ActionItemEntry> get allActionItems {

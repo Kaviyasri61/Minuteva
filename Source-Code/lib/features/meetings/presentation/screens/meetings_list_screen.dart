@@ -11,9 +11,11 @@ class MeetingsListScreen extends StatelessWidget {
   const MeetingsListScreen({
     super.key,
     required this.controller,
+    this.isSecretary = true,
   });
 
   final MeetingsController controller;
+  final bool isSecretary;
 
   @override
   Widget build(BuildContext context) {
@@ -28,18 +30,46 @@ class MeetingsListScreen extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             title: const Text('Meeting Minutes'),
-          ),
-          floatingActionButton: FloatingActionButton.extended(
-            onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => MeetingEditorScreen(controller: controller),
+            actions: [
+              if (controller.hasDateFilter)
+                IconButton(
+                  tooltip: 'Clear date filter',
+                  icon: const Icon(Icons.filter_alt_off_outlined),
+                  onPressed: controller.clearDateRange,
                 ),
-              );
-            },
-            icon: const Icon(Icons.add),
-            label: const Text('New Minutes'),
+              IconButton(
+                tooltip: 'Filter by date range',
+                icon: Icon(
+                  controller.hasDateFilter
+                      ? Icons.date_range
+                      : Icons.date_range_outlined,
+                ),
+                onPressed: () async {
+                  final picked = await showDateRangePicker(
+                    context: context,
+                    firstDate: DateTime(2020),
+                    lastDate: DateTime(2030),
+                  );
+                  if (picked != null) {
+                    controller.setDateRange(picked.start, picked.end);
+                  }
+                },
+              ),
+            ],
           ),
+          floatingActionButton: isSecretary
+              ? FloatingActionButton.extended(
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => MeetingEditorScreen(controller: controller),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.add),
+                  label: const Text('New Minutes'),
+                )
+              : null,
           body: Column(
             children: [
               Padding(
@@ -104,6 +134,7 @@ class MeetingsListScreen extends StatelessWidget {
                                   builder: (_) => MeetingDetailScreen(
                                     controller: controller,
                                     meetingId: meeting.id,
+                                    isSecretary: isSecretary,
                                   ),
                                 ),
                               );

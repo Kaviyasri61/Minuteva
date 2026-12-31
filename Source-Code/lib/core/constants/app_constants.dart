@@ -6,13 +6,14 @@ abstract final class AppConstants {
   static const String meetingsStorageKey = 'minuteva_meetings_v1';
   static const String communityNameKey = 'minuteva_community_name_v1';
   static const String themeModeKey = 'minuteva_theme_mode_v1';
+  static const String onboardingDoneKey = 'minuteva_onboarding_done_v1';
 
   static const List<String> meetingCategories = [
-    'General',
-    'Budget',
-    'Maintenance',
-    'Events',
+    'Water',
     'Safety',
-    'Governance',
+    'Events',
+    'Finance',
+    'Maintenance',
+    'General',
   ];
 }

@@ -1,172 +1,67 @@
-<<<<<<< HEAD
-# <App Name>
+# Minuteva
 
-> **Chest No:** `<Chest Number>`  
 > **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
-> **Status:** `<Completed / Prototype / In Progress>`
+> **Version:** `v1.0.0`  
+> **Architecture:** Clean feature-based folder structure  
+> **Status:** In Progress
 
 ---
 
 ## Description
 
-<!-- Write a clear, engaging 6–8 line description covering:
-  1. What the app is and the real-world problem it solves.
-  2. Who the target users are.
-  3. Core workflows (what a user can actually do end-to-end).
-  4. What makes the experience smooth, safe, or practical.
-  5. Whether it runs offline/locally or connects to a backend.
-  6. The overall design approach (e.g., accessible Material 3 UI). -->
-
-`<Line 1: Introduce the app and the problem it addresses.>`
-`<Line 2: Explain who the primary users are and how they benefit.>`
-`<Line 3: Describe the core end-to-end workflow.>`
-`<Line 4: Highlight key capabilities such as search, filtering, tracking, or alerts.>`
-`<Line 5: Explain data storage/persistence and offline support.>`
-`<Line 6: Mention the UI/UX design focus (accessibility, clarity, light/dark mode).>`
-`<Line 7: Note privacy, validation, or safety safeguards included.>`
-`<Line 8: Summarize the current scope (e.g., local demo vs. live multi-user backend).>`
-
----
-
-## Outcome
-
-<!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
-
-- **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
-- **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
-- **Quality & Reliability:** `<Verified with flutter analyze, unit/widget tests, and device/emulator testing.>`
-
----
-
-## Technology Used
-
-| Category | Technology / Tool |
-|---|---|
-| **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`ThemeData`, light/dark themes, responsive layout) |
-| **State Management** | `<e.g., Provider / Riverpod / ChangeNotifier>` |
-| **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
-| **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
-| **Testing & Quality** | `flutter_test`, `flutter analyze` |
-| **Version Control** | Git, GitHub (`commit-progression-changelog-builder` workflow) |
+**Minuteva** is a Flutter Android app for managing community meeting minutes, decisions, and follow-up action items. Built with a clean feature-based architecture and Material 3 (blue & teal palette, light & dark modes), it helps community Secretaries record and publish structured minutes while Members search past records, view upcoming meetings, and check off assigned action items.
 
 ---
 
 ## Key Features
 
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
+- **Material 3 Theme & Accessibility:** Blue (`#1565C0`) and teal (`#00897B`) palette with `Roboto` font, light/dark modes, and large touch targets.
+- **Splash & Onboarding:** Branded Minuteva splash screen and 3-step onboarding explaining recording, searching, and tracking minutes.
+- **Auth & Role-Based Access:** Sign-up, login, logout, forgot password, profile editing, and `Secretary` vs `Member` permissions.
+- **Meeting Minutes Management:** Create, edit, save as draft, publish as finalized, and delete with confirmation.
+- **Search & Category Filtering:** Search by title, summary keyword, venue, or attendee name; filter by `Water`, `Safety`, `Events`, `Finance`, `Maintenance`, and `General`; sorted newest first.
+- **Action Items Checklist:** Assign owners and due dates inside each meeting; track and complete tasks across all meetings.
+- **Upcoming Meetings Scheduler:** Date-sorted schedule of upcoming meetings (Secretary can add new entries).
+- **PDF Export & Offline Ready:** Printable minutes export preview, offline cache banner, reminder service abstraction, and `firestore.rules` for Firebase security.
 
 ---
 
-## Screenshots
+## Documentation
 
-<!-- Replace or add screenshots saved inside assets/screenshots/ -->
-
-| App Shell | `<Screen 2>` | `<Screen 3>` |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-...png -->` | `<!-- assets/screenshots/03-...png -->` |
-
----
-
-## App Icon (Optional)
-
-To set a custom Android app icon:
-1. Upload a square PNG image to `assets/icon.png` (recommended `1024×1024`).
-2. Run inside `Source-Code/`:
-   ```bash
-   flutter pub get
-   dart run flutter_launcher_icons
-   ```
-3. Rebuild the app/APK.
-
-> **No image?** Just leave it — if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
-
----
-
-## Latest Release & APK
-
-- **Version:** `v1.0.0`
-- **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
-- **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
+- [Firebase Setup Guide](FIREBASE_SETUP.md)
+- [Testing & Verification Checklist](TESTING_CHECKLIST.md)
+- [Firestore Security Rules](Source-Code/firestore.rules)
 
 ---
 
 ## Project Structure
 
 ```text
-.
-├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
-├── apk/                # Compiled release APK build output
-├── assets/
-│   └── screenshots/    # App screenshots embedded in README & documentation
-├── .agents/            # Commit progression changelog builder skill
-├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
-├── CHANGELOG.md        # Two-commit progression log & release history
-└── README.md           # Project overview & latest release documentation
+Source-Code/lib/
+├── main.dart
+├── app.dart
+├── core/
+│   ├── constants/
+│   ├── services/
+│   ├── theme/
+│   └── widgets/
+└── features/
+    ├── actions/
+    ├── auth/
+    ├── dashboard/
+    ├── meetings/
+    ├── onboarding/
+    └── settings/
 ```
 
 ---
 
-## Getting Started (How to Run)
+## Running Locally
 
-### Prerequisites
-- Flutter SDK (latest stable)
-- Android Studio / Android SDK & JDK (for Android builds)
-- Git           
-
-### Run Locally
-```bash
-# 1. Clone the repository
-git clone <your-repo-url>
-cd <repo-folder>
-
-# 2. Install Flutter dependencies
+```powershell
 cd Source-Code
 flutter pub get
-
-# 3. Run the app
+flutter analyze
+flutter test
 flutter run
 ```
-
-### Build Release APK
-```bash
-cd Source-Code
-flutter build apk --release
-```
-Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/<AppName>.apk`.
-
----
-
-## Testing & Verification
-
-| Check | Command | Result |
-|---|---|---|
-| Static Analysis | `flutter analyze` | `<PASS / Notes>` |
-| Unit & Widget Tests | `flutter test` | `<PASS / X tests passed>` |
-| Release Build | `flutter build apk --release` | `<PASS / File size>` |
-| Device / Emulator Test | `flutter run` | `<Device model & notes>` |
-
----
-
-## Limitations & Future Scope
-
-- **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancemen    ts:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
-
----
-
-## Changelog
-
-Every milestone is tracked using a two-commit progression workflow.  
-View the full history in [CHANGELOG.md](CHANGELOG.md).
-=======
-# Minuteva
-Community              members need a straightforward way to manage community meeting minutes and keep everyone informed. This solution centralizes relevant information and makes coordination easier to track.
->>>>>>> d4bbd05b34258496554e02f3664517cc78d5f8c0

@@ -38,11 +38,11 @@ class MeetingsRepository {
     return const [
       Meeting(
         id: 'm-1',
-        title: 'Annual Community Budget Review',
+        title: '[Sample] Annual Community Budget Review',
         date: '2026-12-20',
         time: '18:30',
         location: 'Oakwood Community Hall',
-        category: 'Budget',
+        category: 'Finance',
         status: MeetingStatus.finalized,
         attendees: [
           'Ananya Rao',
@@ -81,11 +81,11 @@ class MeetingsRepository {
       ),
       Meeting(
         id: 'm-2',
-        title: 'Winter Maintenance & Safety Walkthrough',
+        title: '[Sample] Winter Maintenance & Safety Walkthrough',
         date: '2026-12-27',
         time: '10:00',
         location: 'North Gate Pavilion',
-        category: 'Maintenance',
+        category: 'Safety',
         status: MeetingStatus.draft,
         attendees: [
           'Robert Alvarez',
@@ -123,7 +123,7 @@ class MeetingsRepository {
       ),
       Meeting(
         id: 'm-3',
-        title: 'New Year Cultural Evening Planning',
+        title: '[Sample] New Year Cultural Evening Planning',
         date: '2026-12-29',
         time: '19:00',
         location: 'Clubhouse Room 2',

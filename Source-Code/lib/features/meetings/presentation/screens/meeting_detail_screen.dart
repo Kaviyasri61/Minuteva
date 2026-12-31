@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/services/pdf_export_service.dart';
 import '../../models/meeting.dart';
 import '../meetings_controller.dart';
 import 'meeting_editor_screen.dart';
@@ -9,10 +10,12 @@ class MeetingDetailScreen extends StatelessWidget {
     super.key,
     required this.controller,
     required this.meetingId,
+    this.isSecretary = true,
   });
 
   final MeetingsController controller;
   final String meetingId;
+  final bool isSecretary;
 
   @override
   Widget build(BuildContext context) {
@@ -35,24 +38,51 @@ class MeetingDetailScreen extends StatelessWidget {
             title: const Text('Minutes Details'),
             actions: [
               IconButton(
-                tooltip: 'Edit',
-                icon: const Icon(Icons.edit_outlined),
+                tooltip: 'Export / Share PDF',
+                icon: const Icon(Icons.picture_as_pdf_outlined),
                 onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => MeetingEditorScreen(
-                        controller: controller,
-                        existingMeeting: meeting,
+                  final text = const PdfExportService().buildPrintableMinutes(meeting);
+                  showDialog<void>(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: const Text('Export Minutes'),
+                      content: SingleChildScrollView(
+                        child: SelectableText(
+                          text,
+                          style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
+                        ),
                       ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          child: const Text('Close'),
+                        ),
+                      ],
                     ),
                   );
                 },
               ),
-              IconButton(
-                tooltip: 'Delete',
-                icon: const Icon(Icons.delete_outline),
-                onPressed: () => _confirmDelete(context, meeting),
-              ),
+              if (isSecretary) ...[
+                IconButton(
+                  tooltip: 'Edit',
+                  icon: const Icon(Icons.edit_outlined),
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => MeetingEditorScreen(
+                          controller: controller,
+                          existingMeeting: meeting,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+                IconButton(
+                  tooltip: 'Delete',
+                  icon: const Icon(Icons.delete_outline),
+                  onPressed: () => _confirmDelete(context, meeting),
+                ),
+              ],
             ],
           ),
           body: ListView(

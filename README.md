@@ -119,7 +119,7 @@ To set a custom Android app icon:
 ### Prerequisites
 - Flutter SDK (latest stable)
 - Android Studio / Android SDK & JDK (for Android builds)
-- Git
+- Git           
 
 ### Run Locally
 ```bash
@@ -158,7 +158,7 @@ Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-relea
 ## Limitations & Future Scope
 
 - **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancements:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
+- **Future Enhancemen    ts:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
 
 ---
 
@@ -168,5 +168,5 @@ Every milestone is tracked using a two-commit progression workflow.
 View the full history in [CHANGELOG.md](CHANGELOG.md).
 =======
 # Minuteva
-Community members need a straightforward way to manage community meeting minutes and keep everyone informed. This solution centralizes relevant information and makes coordination easier to track.
+Community              members need a straightforward way to manage community meeting minutes and keep everyone informed. This solution centralizes relevant information and makes coordination easier to track.
 >>>>>>> d4bbd05b34258496554e02f3664517cc78d5f8c0

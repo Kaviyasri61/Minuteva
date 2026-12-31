@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # <App Name>
 
 > **Chest No:** `<Chest Number>`  
@@ -165,3 +166,7 @@ Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-relea
 
 Every milestone is tracked using a two-commit progression workflow.  
 View the full history in [CHANGELOG.md](CHANGELOG.md).
+=======
+# Minuteva
+Community members need a straightforward way to manage community meeting minutes and keep everyone informed. This solution centralizes relevant information and makes coordination easier to track.
+>>>>>>> d4bbd05b34258496554e02f3664517cc78d5f8c0

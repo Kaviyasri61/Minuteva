@@ -1,0 +1,53 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isInCommunity(communityId) {
+      return isSignedIn() && userDoc().communityId == communityId;
+    }
+
+    function isSecretary(communityId) {
+      return isInCommunity(communityId) && userDoc().role == 'secretary';
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn() && request.auth.uid == userId;
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow update: if isSignedIn() && request.auth.uid == userId
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.communityId == resource.data.communityId;
+    }
+
+    match /communities/{communityId} {
+      allow read: if isInCommunity(communityId);
+      allow write: if isSecretary(communityId);
+
+      match /meetings/{meetingId} {
+        allow read: if isInCommunity(communityId)
+          && (resource.data.status == 'finalized' || isSecretary(communityId));
+        allow create, update, delete: if isSecretary(communityId);
+      }
+
+      match /upcoming_meetings/{meetingId} {
+        allow read: if isInCommunity(communityId);
+        allow create, update, delete: if isSecretary(communityId);
+      }
+
+      match /action_items/{itemId} {
+        allow read: if isInCommunity(communityId);
+        allow create, delete: if isSecretary(communityId);
+        allow update: if isSecretary(communityId)
+          || (isInCommunity(communityId)
+              && request.resource.data.assigneeUid == request.auth.uid);
+      }
+    }
+  }
+}
